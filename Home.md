@@ -6,7 +6,15 @@ The description of the project pretends to be an intention declaration:
 `Free Accounting Software for Delphi VCL-FMX (English, Spanish, French and German) Desktop, Mobile and OnCloud `
 
 The objetives are the next, and can be the base of a product roadmap:
-   - Get an stable an usable VCL version of the product.
+* Get a stable and usable VCL version of the product.
+* Create a installation process that allow a professional distribution of the software.
+* Translate, internally, all the software to and DB names to English.
+* Cover all the software with Unit Test, to allow the next steps, to be secure transformations.
+* Change all IBX Components for FireDAC components. Allowing access to a great range of Databases.
+* Implement International versions of the software: The objective are English, Spanish, French and German locations.
+* Create a new version for FMX. This version is going to be deployable in Windows and MacOS X.
+* Create a Mobile version (to be defined the functionalities) that communicates with desktop version through Tethering. 
+* Create an OnCloud version, that sync his data with desktop version trough REST services. 
 
 
 
