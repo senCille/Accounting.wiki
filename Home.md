@@ -1,6 +1,6 @@
 # senCille Accounting
 
-senCille Accounting Software is a project to create an international Double-Entry bookkeeping system Accounting Software.
+senCille Accounting Software is a project to create an international Double-Entry bookkeeping system Accounting Software, easily to integrate with the projects of your company.
 
 The description of the project pretends to be an intention declaration:
 `Free Accounting Software for Delphi VCL-FMX (English, Spanish, French and German) Desktop, Mobile and OnCloud `
