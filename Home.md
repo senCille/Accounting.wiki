@@ -20,5 +20,5 @@ The objetives are the next, and can be the base of a product roadmap:
 
 
 
-The current state of the program is an ported application, from Delphi 7 to Delphi 10.1 Berlin directly.
+The current state of the program is a just ported application, from Delphi 7 to Delphi 10.1 Berlin directly.
 ---current state of the software---
