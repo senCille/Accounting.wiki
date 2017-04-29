@@ -384,11 +384,13 @@ A single-line comment consists of the characters // followed by text. Include a 
 
 A single-line comment or comment group should always be preceded by a blank line, unless it is the first line in a block. If the comment applies to a group of several statements, then the comment or comment group should also be followed by a blank line. If it applies only to the next statement (which may be a compound statement), then do not follow it with a blank line.
 Example:
+    
     // Open the database 
     Table1.Open;
 
 Single-line comments can also follow the code they reference. These comments, sometimes referred to as trailing comments, appear on the same line as the code they describe. They should have at least one space-character separating them from the code they reference. If more than one trailing comment appears in a block of code, they should all be aligned to the same column.
 Example:
+    
     if (not IsVisible) then
        Exit; // nothing to do
 
@@ -399,17 +401,28 @@ Avoid commenting every line of executable code with a trailing comment. It is us
 # 6 Classes
 ## 6.1 Class Body Organization
 The body of a class declaration should be organized in the following order:
-Field declarations Method declarations Property declarations
-The fields, properties and methods in your class should be arranged alphabetically by name.
+1. Field declarations 
+1. Method declarations 
+1. Property declarations
+The fields, properties and methods in your class should be arranged and grouped by his functionality.
+You can include more than one section declaration to allow a good grouping fields, properties and methods.
+
 6.1.1 Access levels
 Except for code inserted by the IDE, the scoping directives for a class should be declared in the following order:
 
-Private declarations Protected declarations Public declarations Published declarations
-There are four access levels for class members in Object Pascal: published, public, protected, and private -- in order of decreasing accessibility. By default, the access level is published. In general, a member should be given the lowest access level which is appropriate for the member. For example, a member which is only accessed by classes in the same unit should be set to private access. Also, declaring a lower access level will often give the compiler increased opportunities for optimization. On the other hand, use of private makes it difficult to extend the class by sub-classing. If there is reason to believe the class might be sub-classed in the future, then members that might be needed by sub-classes should be declared protected instead of private, and the properties used to access private data should be given protected status.
+1. Private declarations 
+1. Protected declarations 
+1. Public declarations 
+1. Published declarations
+
+There are four access levels for class members in Object Pascal: published, public, protected, and private -- in order of decreasing accessibility. **By default, the access level is published**. In general, a member should be given the lowest access level which is appropriate for the member. For example, a member which is only accessed by classes in the same unit should be set to private access. Also, **declaring a lower access level will often give the compiler increased opportunities for optimization**. On the other hand, use of private makes it difficult to extend the class by sub-classing. If there is reason to believe the class might be sub-classed in the future, then members that might be needed by sub-classes should be declared protected instead of private, and the properties used to access private data should be given protected status.
+
 You should never allow public access to data. Data should always be declared in the private section, and any public access should be via getter and setter methods, or properties.
-6.1.8 Constructor declarations
-Methods should be arranged alphabetically. It is correct either to place your constructors and destructors at the head of this list in the public section, or to arrange them in alphabetical order within the public section.
-If there is more than one constructor, and if you choose to give them all the same name, then sort them lexically by formal parameter list, with constructors having more parameters always coming after those with fewer parameters. This implies that a constructor with no arguments (if it exists) is always the first one. For greatest compatibility with C++Builder, try to make the parameter lists of your constructors unique. C++ cannot call constructors by name, so the only way to distinguish between multiple constructors is by parameter list.
+
+### 6.1.8 Constructor declarations
+Place your constructors and destructors at the head of the list of methods in the public section.
+If there is more than one constructor, and if you choose to give them all the same name, then sort them lexically by formal parameter list, with constructors having more parameters always coming after those with fewer parameters. This implies that a constructor with no arguments (if it exists) is always the first one. 
+
 6.2 Method Declarations
 If possible, a method declaration should appear on one line. Examples:
 // Broken line is aligned two spaces in from left. procedure ImageUpdate(Image img, infoflags: Integer,
