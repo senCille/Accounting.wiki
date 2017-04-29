@@ -65,3 +65,56 @@ The implementation should list the word implementation first, then the uses clau
 
     {$R BUTTONS.RES}
 
+
+### 2.2.3 uses declarations
+Inside units, a uses declaration should begin with the word **uses**, in lowercase. Add the names of the units (following the capitalization conventions used in the declaration found inside the units):
+
+    uses MyUnit;
+
+Each unit must be separated from its neighbor by a comma and a space character, and the last unit should have a semicolon after it:
+
+   uses
+      Windows, SysUtils, Classes, Graphics, Controls, Forms, TypInfo;
+
+It is correct to start the uses clause on the next line, as in the previous example, or you may start the list of units on the same line:
+
+    uses Windows, SysUtils, Classes, Graphics, Controls, Forms, TypInfo;
+
+   (To be written: The order and format of the unit clause. (first System, after data, etc...)
+
+### 2.2.4 class/interface declarations
+A class declaration begins with two spaces, followed by an identifier prefaced by a capital T. Identifiers should begin with a capital letter, and should have capital letters for each embedded word (InfixCaps). Never use tab characters in your Object Pascal source. Example:
+
+    TMyClass
+
+Follow the identifier with a space, then an equals sign, then the word class, all in lower case:
+
+    TMyClass = class
+
+If you want to specify the ancestor for a class, add a parenthesis, the name of the ancestor class, and closing parenthesis:
+
+    TMyClass = class(TObject)
+   
+Scoping directives should be two spaces in from the margin, with the same identation as the class itself and declared in the order shown in this example:
+
+    TMyClass = class(TObject) 
+    private
+    protected
+    public
+    published 
+    end;
+     
+    (To be written: cases in that we can duplicate sections, 
+
+Data should always be declared only in the private section, and its identifier should be prefaced by an F. All type declarations should be four spaces in from the margin, this is, 2 more than the class itself:
+
+   TMyClass = class(TObject) private
+     FMyData: Integer;
+     function GetData: Integer; procedure SetData(Value: Integer);
+   public 
+   published
+     property MyData: Integer read GetData write SetData; 
+   end;
+
+Interfaces follow the same rules as class declarations, except you should omit any scoping directives or private data, and should use the word interface rather than class.
+
