@@ -36,21 +36,22 @@ All Object Pascal units should contain the following elements in the following o
 
 At least one blank line should separate each of these elements.
 Additional elements can be structured in the order you find most appropriate, except that the top of the file should always list the copyright first, the unit name second, then any conditional defines, compiler directives or include statements, then the uses clause:
-`{*******************************************************} `
-`{                                                       } `
-`{              scAccounting by senCille.es              } `
-`{                                                       } `
-`{          a 2017 Juan C.Cilleruelo initiative          } `
-`{                                                       }    `
-`{*******************************************************}`
 
-`unit Buttons;`
-
-`{$S-,W-,R-} {$C PRELOAD}`
-
-`interface`
-
-`uses Windows, Messages, Classes, Controls, Forms, Graphics, StdCtrls, ExtCtrls, CommCtrl;`
+    {*******************************************************} 
+    {                                                       } 
+    {             scAccounting by senCille.es               } 
+    {                                                       } 
+    {          a 2017 Juan C.Cilleruelo initiative          } 
+    {                                                       } 
+    {*******************************************************} 
+    
+    unit Buttons;
+    
+    {$S-,W-,R-} {$C PRELOAD}
+    
+    interface
+    
+    uses Windows, Messages, Classes, Controls, Forms, Graphics, StdCtrls, ExtCtrls, CommCtrl;
 
 It does not matter if you place a type section before a const section, or if you mix type and const sections up in any order you choose.
 
