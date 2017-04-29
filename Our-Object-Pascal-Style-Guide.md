@@ -273,32 +273,51 @@ Examples:
        S := J;
     end;
 
-Never wrap a line between a parameter and its type, unless it is a comma separated list, then wrap at least before the last parameter so the type name follows to the next line. The colon for all variable declarations contains no whitespace between it and the variable. There should be a single space following the colon before the type name;
-// CORRECT
-procedure Foo(Param1: Integer; Param2: Integer); // INCORRECT
-procedure Foo( Param :Integer; Param2:Integer );
-A continuation line should never start with a binary operator.[???] Avoid breaking a line where normally no white space appears, such as between a method name and its opening parenthesis, or between an array name and its opening square bracket. If you must break under these circumstances, then one viable place to begin is after the opening parenthesis that follows a method name. Never place a begin statement on the same line with any other code.
+Never wrap a line between a parameter and its type, unless it is a comma separated list, then wrap at least before the last parameter so the type name follows to the next line. The colon for all variable declarations contains a at leas a whitespace between it and the variable. There should not be space between the colon before the type name:
+
+    // CORRECT (for IDE generated code}
+    procedure Foo(Param1: Integer; Param2: Integer); 
+    // CORRECT for human write code
+    procedure Foo(Param1 :Integer; Param2 :Integer);
+
+    // INCORRECT
+    procedure Foo( Param:Integer  ; Param2:Integer );
+
+Avoid breaking a line where normally no white space appears, such as between a method name and its opening parenthesis, or between an array name and its opening square bracket. If you must break under these circumstances, then one viable place to begin is after the opening parenthesis that follows a method name. 
+(To be written: we use the Kemingan & Ritchie style for this...}
+Never place a begin statement on the same line with any other code.
+
 Examples:
-// INCORRECT
-while (LongExpression1 or LongExpression2) do begin
-// DoSomething
-// DoSomethingElse; end;
-// CORRECT
-while (LongExpression1 or LongExpression2) do begin
-// DoSomething
-// DoSomethingElse; end;
-// CORRECT
-if (LongExpression1) or
-(LongExpression2) or (LongExpression3) then
-5.0 Comments
+
+    // CORRECT  (more readable)
+    while (LongExpression1 or LongExpression2) do begin
+       // DoSomething
+       // DoSomethingElse; 
+    end;
+
+    // CORRECT (less readable)
+    while (LongExpression1 or LongExpression2) do 
+    begin
+       // DoSomething
+       // DoSomethingElse; 
+    end;
+
+    // CORRECT
+    if (LongExpression1) or
+       (LongExpression2) or 
+       (LongExpression3) then
+
+# 5 Comments
 The Object Pascal language supports two kinds of comments: block, and single-line comments. Some general guidelines for comment usage include:
-It is helpful to place comments near the top of unit to explain its purpose. It is helpful to place comments before a class declaration.
-It is helpful to place comments before some method declarations.
-Avoid making obvious comments:
-i := i + 1; // Add one to i
-Remember that misleading comments are worse than no comments at all.
-Avoid putting any information into comments that is likely to become out of date. Avoid enclosing comments in boxes drawn with asterisks or other special typography.
-Temporary comments that are expected to be changed or removed later should be marked with the special tag "???:" so that they can easily be found afterwards. Ideally, all temporary comments should have been removed by the time a program is ready to be shipped.
+* It is helpful to place comments near the top of unit to explain its purpose. 
+* It is helpful to place comments before a class declaration.
+* It is helpful to place comments before some method declarations.
+* Avoid making obvious comments: i := i + 1; // Add one to i
+* Remember that misleading comments are worse than no comments at all.
+* Avoid putting any information into comments that is likely to become out of date. 
+* Avoid enclosing comments in boxes drawn with asterisks or other special typography.
+* Temporary comments that are expected to be changed or removed later should be marked with the special tag "???:" so that they can easily be found afterwards. Ideally, all temporary comments should have been removed by the time a program is ready to be shipped.
+
 Example:
 // ???: Change this to call Sort when it is fixed List.MySort;
 5.1 Block Comments
