@@ -318,31 +318,56 @@ The Object Pascal language supports two kinds of comments: block, and single-lin
 * Avoid enclosing comments in boxes drawn with asterisks or other special typography.
 * Temporary comments that are expected to be changed or removed later should be marked with the special tag "???:" so that they can easily be found afterwards. Ideally, all temporary comments should have been removed by the time a program is ready to be shipped.
 
+ (To be written: // is for temporal comments.  {} if for definitive comments  (* *) block comments that include comments)
+
 Example:
-// ???: Change this to call Sort when it is fixed List.MySort;
-5.1 Block Comments
-Object Pascal supports two types of block comments. The most commonly used block comment is a pair of curly braces: { }. The Delphi team prefers to keep comments of this type as spare and simple as possible. For instance, you should avoid using asterisks to create patterns or lines inside your comments. Instead, make use of white space to break your comments up, much as you would in a word processing document. The words in your comments should start on the same line as the first curly brace, as shown in this excerpt from DsgnIntf.pas:
-{ TPropertyEditor
-Edits a property of a component, or list of components, selected into the Object Inspector. The property editor is created based on the type of the
-property being edited as determined by the types registered by...
-etc...
-GetXxxValue
-Gets the value of the first property in the Properties property. Calls the appropriate TProperty GetXxxValue method to retrieve the value.
-SetXxxValue Sets the value of all the properties
-in the Properties property. Calls the appropriate TProperty SetXxxxValue methods to set the value. }
+
+    // ???: Change this to call Sort when it is fixed List.MySort;
+
+## 5.1 Block Comments
+Object Pascal supports two types of block comments. The most commonly used block comment is a pair of curly braces: { }. We prefer to keep comments of this type as spare and simple as possible. For instance, you should avoid using asterisks to create patterns or lines inside your comments. Instead, make use of white space to break your comments up, much as you would in a word processing document. The words in your comments should start on the same line as the first curly brace, as shown in this excerpt from DsgnIntf.pas:
+    
+    { TPropertyEditor
+      Edits a property of a component, or list of components, 
+      selected into the Object Inspector. The property 
+      editor is created based on the type of the
+      property being edited as determined by the types 
+      registered by...
+
+      etc...
+
+         GetXxxValue 
+            Gets the value of the first property in the 
+            Properties property. Calls the appropriate 
+            TProperty GetXxxValue method to retrieve the 
+            value.
+
+         SetXxxValue 
+            Sets the value of all the properties
+            in the Properties property. Calls the appropriate 
+            TProperty SetXxxxValue methods to set the value. }
+
 A block comment is always used for the copyright/ID comment at the beginning of each source file. It is also used to "comment out" several lines of code.
+
 Block comments used to describe a method should appear before the method declaration. Example:
-// CORRECT
-{ TMyObject.MyMethod
-This routine allows you to execute code. }
-procedure TMyObject.MyMethod; begin
-end;
-// INCORRECT
-procedure TMyObject.MyMethod; {******************************************************
-TMyObject.MyMethod
-This routine allows you to execute code. *******************************************************} begin
-end;
-A second kind of block comment contains two characters, a parenthesis and an asterisk: (* *). This is sometimes called starparen comments. These comments are generally useful only during code development, as their primary benefit is that they allow nesting of comments, as long as the nest level is less than 2. Object Pascal doesn't support nesting comments of the same type within each other, so really there is only one level of comment nesting: curly inside of starparen, and starparen inside of curly. As long as you don't nest them, any other standard Pascal comments between comments of this type will be ignored. As a result, you can use this syntax to comment out a large chunk of code that is full of mixed code and c o mme n t s :
+    // CORRECT
+    {  TMyObject.MyMethod
+       This routine allows you to execute code. }
+    procedure TMyObject.MyMethod; 
+    begin
+    end;
+
+    // INCORRECT
+    procedure TMyObject.MyMethod; 
+    {******************************************************
+       TMyObject.MyMethod
+       This routine allows you to execute code. 
+     *******************************************************} 
+    begin
+    end;
+
+A second kind of block comment contains two characters, a parenthesis and an asterisk: (* *). This is sometimes called starparen comments (we say spartan comments). **These comments are generally useful only during code development**, as their primary benefit is that they allow nesting of comments. Object Pascal doesn't support nesting comments of the same type within each other, so really there is only one level of comment nesting: curly inside of starparen, and starparen inside of curly. As long as you don't nest them, any other standard Pascal comments between comments of this type will be ignored. As a result, you can use this syntax to comment out a large chunk of code that is full of mixed code and c o mme n t s :
+
 (* procedure TForm1.Button1Click(Sender: TObject); begin
 DoThis; // Start the process
 DoThat; // Continue iteration
