@@ -488,101 +488,141 @@ Each line should contain at most one statement. For example:
 
 ### 8.1.2 Local variable declarations
 Local variables should have Camel Caps, that is, they should start with a capital letter, and have capital letters for the beginning of each embedded word. Do not preface variable names with an F, as that convention is reserved for Fields in a class declaration:
-var
-MyData: Integer; MyString: string;
+
+    var MyData   :Integer; 
+        MyString :string;
+
 You may declare multiple identifiers of the same type on a single line:
-      var
-ArraySize, ArrayCount: Integer;
-This practice is discouraged in class declarations. There you should place each field on a separate line, along with its type.
+ 
+    var
+        ArraySize, ArrayCount: Integer;
+
+This practice is discouraged in all cases. You shall place each field on a separate line, along with its type, and a comment if necessary.
 
 ### 8.1.3 Array declarations
 There should always be a space before the opening bracket "[" and after the closing bracket.
-type
-TMyArray = array [0..100] of Char;
+
+    type
+      TMyArray = array [0..100] of Char;
 
 ### 8.2.3 if statement
 If statements should always appear on at least two lines. Example:
-// INCORRECT
-if A < B then DoSomething;
-// CORRECT
-if A < B then
-DoSomething;
-In compound if statements, put each element separating statements on a new line: Example:
-// INCORRECT
-if A < B then begin
-DoSomething;
-DoSomethingElse; end else begin
-DoThis;
-DoThat; end;
-// CORRECT
-if A < B then begin
-DoSomething;
-DoSomethingElse; end
-else begin
-DoThis;
-DoThat; end;
-Here are a few more variations that are considered valid:
-// CORRECT
-if Condition then begin
-DoThis; end else begin
-DoThat; end;
+   
+    // INCORRECT
+    if A < B then DoSomething;
+    // CORRECT
+    if A < B then
+       DoSomething;
 
-// CORRECT
-if Condition then begin
-DoThis; end
-else DoSomething;
-// CORRECT
-if Condition then begin
-DoThis; end else
-DoSomething;
+In compound if statements, put each element separating statements on a new line: Example:
+    // INCORRECT
+    if A < B then begin
+       DoSomething;
+       DoSomethingElse; 
+    end else begin
+       DoThis;
+       DoThat; 
+    end;
+
+    // CORRECT
+    if A < B then begin
+       DoSomething;
+       DoSomethingElse; 
+    end
+    else begin
+       DoThis;
+       DoThat; 
+    end;
+Here are a few more variations that are considered valid:
+    // CORRECT
+    if Condition then begin
+       DoThis; 
+    end 
+    else begin
+       DoThat; 
+    end;
+
+    // CORRECT
+    if Condition then begin
+       DoThis; 
+    end
+    else DoSomething;
+
+    // CORRECT
+    if Condition then begin
+       DoThis; 
+    end 
+    else DoSomething;
+
 One that has fallen out of favor but deserves honorable mention:
-if Condition then DoThis
-else DoThat;
+
+    if Condition then 
+       DoThis
+    else DoThat;
 
 ### 8.2.4 for statement
 Example:
-// INCORRECT
-for i := 0 to 10 do begin
-DoSomething;
-DoSomethingElse; end;
-// CORRECT
-for i := 0 to 10 do begin
-DoSomething;
-DoSomethingElse; end;
+
+    // INCORRECT
+    for i := 0 to 10 do 
+    begin
+       DoSomething;
+       DoSomethingElse; 
+    end;
+
+    // CORRECT 
+    for i := 0 to 10 do begin
+       DoSomething;
+       DoSomethingElse; 
+    end;
 
 ### 8.2.5 while statement
 Example:
-// INCORRECT whilex<j dobegin
-DoSomething;
-DoSomethingElse; end;
-// CORRECT while x < j do begin
-  DoSomething;
 
-DoSomethingElse; end;
+    // INCORRECT 
+    while x < j do 
+    begin
+       DoSomething;
+       DoSomethingElse; 
+    end;
+
+    // CORRECT 
+    while x < j do begin
+       DoSomething;
+       DoSomethingElse; 
+    end;
 
 ### 8.2.6 repeat until statement
 Example:
-// CORRECT repeat
-x := j;
-j := UpdateValue; until j > 25;
+
+    // CORRECT 
+    repeat
+       x := j;
+       j := UpdateValue; 
+    until j > 25;
 
 ### 8.2.7 case statement
 Example:
-// CORRECT
-case Control.Align of
-alLeft, alNone: NewRange := Max(NewRange, Position);
-  alRight: end;
-// CORRECT case x of
-csStart: begin
-j := end;
-csBegin:
-Inc(AlignMargin, Control.Width);
-UpdateValue;
-x := j;
-csTimeOut: begin
-j := x;
-x := UpdateValue; end;
-end;
+
+    // CORRECT
+    case Control.Align of
+       alLeft, 
+       alNone  :NewRange := Max(NewRange, Position);
+       alRight :Inc(AlignMargin, Control.Width);
+    end;
+
+    // CORRECT 
+    case x of
+       csStart   :begin
+          j := UpdateValue; 
+       end;
+       csBegin   : x := j;
+       csTimeOut :begin
+          j := x;
+          x := UpdateValue; 
+       end;
+    end;
+
 // CORRECT
 case ScrollCode of
 SB_LINEUP, SB_LINEDOWN: begin
