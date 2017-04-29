@@ -13,5 +13,52 @@ It goes without saying that these are conventions based primarily on matters of 
 Before closing this introduction, I want to reiterate that on all source code related to scAccounting, these standards are the law. We want to present our code in a unified and easy to read style, and enforcing the rules in this guide is the simplest way to achieve that end.
 
 
-1.0 Introduction
+## 1.0 Introduction
 This document is not an attempt to define a grammar for the Object Pascal language. For instance, it is illegal to place a semicolon before an else statement; the compiler simply won't let you do it. As a result, I do not lay that rule out in this style guide. This document is meant to define the proper course of action in places where the language gives you a choice. I usually remain mute on matters that can only be handled one way.
+
+### 1.1 Background
+The guidelines presented here are based on the public portions of the scAccounting source. The scAccounting source should follow these guidelines precisely. If you find cases where the source varies from these guidelines, then these guidelines, and not the errant source code, should be considered your standard. Nevertheless, you should use the source as a supplement to these guidelines, at least so far as it can help you get a general feel for how your code should look.
+
+## 2.0 Source Files
+This paper only treats the formatting of DPR and PAS files.
+
+### 2.1 Source-File Naming
+If you are appending several words to create a single name, then it is best to use capital letters for each word in the name: MyFile.pas. This is known as **InfixCaps**, or **Camel Caps**. Extensions should be in lower case.
+
+### 2.2 Source-File Organization
+All Object Pascal units should contain the following elements in the following order:
+
+1. Copyright/ID block comment 
+1. Unit Name
+1. Interface section
+1. I mp l e me n t a t i o n
+1. A closing end and a period.
+
+At least one blank line should separate each of these elements.
+Additional elements can be structured in the order you find most appropriate, except that the top of the file should always list the copyright first, the unit name second, then any conditional defines, compiler directives or include statements, then the uses clause:
+`{*******************************************************} `
+`{                                                       } `
+`{              scAccounting by senCille.es              } `
+`{                                                       } `
+`{          a 2017 Juan C.Cilleruelo initiative          } `
+`{                                                       }    `
+`{*******************************************************}`
+
+`unit Buttons;`
+
+`{$S-,W-,R-} {$C PRELOAD}`
+
+`interface`
+
+`uses Windows, Messages, Classes, Controls, Forms, Graphics, StdCtrls, ExtCtrls, CommCtrl;`
+
+It does not matter if you place a type section before a const section, or if you mix type and const sections up in any order you choose.
+
+The implementation should list the word implementation first, then the uses clause, then any include statements or other directives:
+
+implementation
+
+uses Consts, SysUtils, ActnList, ImgList;
+
+{$R BUTTONS.RES}
+
