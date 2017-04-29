@@ -456,26 +456,37 @@ The declaration styles of interface properties and methods are identical to the 
 # 8 Statements
 Statements are one or more lines of code followed by a semicolon. Simple statements have one semicolon, while compound statements have more than one semicolon and therefore consist of multiple simple statements.
 Here is a simple statement:
-A := B;
+
+    MyValueA := MyValueB;
+
 Here is a compound, or structured, statement:
-begin
-B := C;
-A := B; end;
-8.0.1 Simple Statements
+
+    begin
+       MyValueA := MyValueC;
+       MyValueA := MyValueB; 
+    end;
+
+## 8.1 Simple Statements
 A simple statement contains a single semicolon. If you need to wrap the statement, indent the second line two spaces in from the previous line:
 MyValue :=
 MyValue + (SomeVeryLongStatement / OtherLongStatement);
-8.0.1 Compound Statements
+
+## 8.2 Compound Statements
 Compound Statements always end with a semicolon, unless they immediately precede an end statement, in which case the semicolon is optional.
 begin
 MyStatement;
 MyNextStatement;
 MyLastStatement // semicolon optional
 end;
-8.1.1 Assignment and expression statements
+
+### 8.1.1 Assignment and expression statements
 Each line should contain at most one statement. For example:
-a := b + c; Inc(Count); // INCORRECT a := b + c; // CORRECT Inc(Count); // CORRECT
-8.1.2 Local variable declarations
+
+    a := b + c; Inc(Count); // INCORRECT 
+    a := b + c; // CORRECT 
+    Inc(Count); // CORRECT
+
+### 8.1.2 Local variable declarations
 Local variables should have Camel Caps, that is, they should start with a capital letter, and have capital letters for the beginning of each embedded word. Do not preface variable names with an F, as that convention is reserved for Fields in a class declaration:
 var
 MyData: Integer; MyString: string;
@@ -483,11 +494,13 @@ You may declare multiple identifiers of the same type on a single line:
       var
 ArraySize, ArrayCount: Integer;
 This practice is discouraged in class declarations. There you should place each field on a separate line, along with its type.
-8.1.3 Array declarations
+
+### 8.1.3 Array declarations
 There should always be a space before the opening bracket "[" and after the closing bracket.
 type
 TMyArray = array [0..100] of Char;
-8.2.3 if statement
+
+### 8.2.3 if statement
 If statements should always appear on at least two lines. Example:
 // INCORRECT
 if A < B then DoSomething;
@@ -525,7 +538,8 @@ DoSomething;
 One that has fallen out of favor but deserves honorable mention:
 if Condition then DoThis
 else DoThat;
-8.2.4 for statement
+
+### 8.2.4 for statement
 Example:
 // INCORRECT
 for i := 0 to 10 do begin
@@ -535,7 +549,8 @@ DoSomethingElse; end;
 for i := 0 to 10 do begin
 DoSomething;
 DoSomethingElse; end;
-8.2.5 while statement
+
+### 8.2.5 while statement
 Example:
 // INCORRECT whilex<j dobegin
 DoSomething;
@@ -544,12 +559,14 @@ DoSomethingElse; end;
   DoSomething;
 
 DoSomethingElse; end;
-8.2.6 repeat until statement
+
+### 8.2.6 repeat until statement
 Example:
 // CORRECT repeat
 x := j;
 j := UpdateValue; until j > 25;
-8.2.7 case statement
+
+### 8.2.7 case statement
 Example:
 // CORRECT
 case Control.Align of
@@ -577,7 +594,8 @@ Incr := FPageIncrement; FinalIncr := Incr mod FPageDiv; Incr := Incr div FPageDi
 end; else
 Count := 0; Incr := 0; FinalIncr := 0;
 end;
-8.2.8 try statement
+
+### 8.2.8 try statement
 Example:
 // Correct try
 try
