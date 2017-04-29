@@ -407,7 +407,7 @@ The body of a class declaration should be organized in the following order:
 The fields, properties and methods in your class should be arranged and grouped by his functionality.
 You can include more than one section declaration to allow a good grouping fields, properties and methods.
 
-6.1.1 Access levels
+### 6.1.1 Access levels
 Except for code inserted by the IDE, the scoping directives for a class should be declared in the following order:
 
 1. Private declarations 
@@ -423,24 +423,37 @@ You should never allow public access to data. Data should always be declared in 
 Place your constructors and destructors at the head of the list of methods in the public section.
 If there is more than one constructor, and if you choose to give them all the same name, then sort them lexically by formal parameter list, with constructors having more parameters always coming after those with fewer parameters. This implies that a constructor with no arguments (if it exists) is always the first one. 
 
-6.2 Method Declarations
-If possible, a method declaration should appear on one line. Examples:
-// Broken line is aligned two spaces in from left. procedure ImageUpdate(Image img, infoflags: Integer,
-x: Integer, y: Integer, w: Integer, h: Integer)
-Interfaces
+## 6.2 Method Declarations
+If possible, a method declaration should appear on one line. 
+Examples:
+    // Broken line is aligned two spaces in from left. 
+    procedure ImageUpdate(Image img, infoflags: Integer,
+       x: Integer, y: Integer, w: Integer, h: Integer)
+
+# 7 Interfaces
 Interfaces are declared in a manner that runs parallel to the declaration for classes:
-InterfaceName = interface([Inherited Interface]) InterfaceBody
-end;
+
+    InterfaceName = interface([Inherited Interface]) 
+      InterfaceBody
+    end;
+
 An interface declaration should be indented two spaces. The body of the interface is indented by the standard indentation of four spaces. The closing end statement should also be indented two characters. There should be a semi-colon following the closing end statement.
+
 There are no fields in an interface declaration. Properties, however, are allowed.
+
 All interface methods are inherently public and abstract; do not explicitly include these keywords in the declaration of an interface method.
-Except as otherwise noted, interface declarations follow the same style guidelines as classes.
-7.1 Interface Body Organization
+
+Except as otherwise noted, **interface declarations follow the same style guidelines as classes.**
+
+## 7.1 Interface Body Organization
 The body of an interface declaration should be organized in the following order:
 
-Interface method declarations Interface property declarations
+1. Interface method declarations 
+1. Interface property declarations
+
 The declaration styles of interface properties and methods are identical to the styles for class properties and methods.
-8.0 Statements
+
+# 8 Statements
 Statements are one or more lines of code followed by a semicolon. Simple statements have one semicolon, while compound statements have more than one semicolon and therefore consist of multiple simple statements.
 Here is a simple statement:
 A := B;
