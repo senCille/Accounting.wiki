@@ -210,6 +210,7 @@ All type declarations should begin with the letter T, and should follow the same
 
 ## 4.1 Blank Lines
 Blank lines can improve readability by grouping sections of the code that are logically related. A blank line should also be used in the following places:
+
 * After the copyright block comment, package declaration, and import section. 
 * Between class declarations.
 * Between method declarations.
@@ -218,40 +219,60 @@ Blank lines can improve readability by grouping sections of the code that are lo
 Object Pascal is a very clean, easy to read language. In general, you don't need to add a lot of spaces in your code to break up lines. The next few sections give you some guidelines to follow when placing spaces in your code.
 
 ### 4.2.2 Blanks should not be used:
-Between a method name and its opening parenthesis. Before or after a .(dot) operator.
-Between a unary operator and its operand.
-Between a cast and the expression being cast.
-After an opening parenthesis or before a closing parenthesis.
-After an opening square bracket [ or before a closing square bracket ]. Before a semicolon.
+* Between a method name and its opening parenthesis. 
+* Before or after a .(dot) operator.
+* Between a unary operator and its operand.
+* Between a cast and the expression being cast.
+* After an opening parenthesis or before a closing parenthesis.
+* After an opening square bracket [ or before a closing square bracket ]. 
+* Before a semicolon.
+
 Examples of correct usage:
-function TMyClass.MyFunc(var Value: Integer); MyPointer := @MyRecord;
-MyClass := TMyClass(MyPointer);
-MyInteger := MyIntegerArray[5];
-                    Examples of incorrect usage:
 
-function TMyClass.MyFunc( var Value: Integer ) ; MyPointer := @ MyRecord;
-MyClass := TMyClass ( MyPointer ) ;
-MyInteger := MyIntegerArray [ 5 ] ;
-
+    function TMyClass.MyFunc(var Value: Integer); 
+    MyPointer := @MyRecord;
+    MyClass := TMyClass(MyPointer);
+    MyInteger := MyIntegerArray[5];
+    
 Examples of incorrect usage:
 
-function TMyClass.MyFunc( var Value: Integer ) ; MyPointer := @ MyRecord;
-MyClass := TMyClass ( MyPointer ) ;
-MyInteger := MyIntegerArray [ 5 ] ;
-4.3 Indentation
-You should always indent two spaces for all indentation levels. In other words, the first level of indentation is two spaces, the second level four spaces, the third level 6 spaces, etc. Never use tab characters.
-There are few exceptions. The reserved words unit, users, type, interface, implementation, initialization and finalization should always be flush with the margin. The final end statement at the end of a unit should be flush with the margin. In the project file, the word program, and the main begin and end block should all be flush with the margin. The code inside the begin..end block, should be indented at least two spaces.
-4.4 Continuation Lines
-Lines should be limited to 80 columns. Lines longer than 80 columns should be broken into one or more continuation lines, as needed. All the continuation lines should be aligned and indented from the first line of the statement, and indented two characters. Always place begin statements on their own line.
+    function TMyClass.MyFunc( var Value: Integer ) ; 
+    MyPointer := @ MyRecord;
+    MyClass := TMyClass ( MyPointer ) ;
+    MyInteger := MyIntegerArray [ 5 ] ;
+
+## 4.3 Indentation
+**You should always indent three spaces for all indentation levels.** In other words, the first level of indentation is three spaces, the second level six spaces, the third level nine spaces, etc. **Never use tab characters.**
+
+There are few **exceptions**. **The reserved words unit, users, type, interface, implementation, initialization and finalization should always be flush with the margin**. The final end statement at the end of a unit should be flush with the margin. In the project file, the word program, and the main begin and end block should all be flush with the margin. The code inside the begin..end block, should be indented at least three spaces.
+
+## 4.4 Continuation Lines
+There is no limit for the number or columns of each line. The norm shall be the readability of the block of code.  All the continuation lines should be aligned and indented from the first line of the statement, and indented three characters. 
+
 Examples:
-// CORRECT
-function CreateWindowEx(dwExStyle: DWORD; lpClassName: PChar; lpWindowName: PChar;
-dwStyle: DWORD; X, Y, nWidth, nHeight: Integer; hWndParent: HWND; hMenu: HMENU; hInstance: HINST; lpParam: Pointer): HWND; stdcall;
-// CORRECT
-if ((X = Y) or (Y = X) or (Z = P) or (F = J) then
-begin
-S := J;
-end;
+
+    // CORRECT
+    function CreateWindowEx(dwExStyle: DWORD; lpClassName: PChar; lpWindowName: PChar;
+       dwStyle: DWORD; X, Y, nWidth, nHeight: Integer; hWndParent: HWND; hMenu: HMENU; hInstance: HINST; lpParam: 
+       Pointer): HWND; stdcall;
+
+    // VERY MORE CORRECT AND LEGIBLE
+    function CreateWindowEx(dwExStyle       :DWORD; 
+                            lpClassName     :PChar; 
+                            lpWindowName    :PChar;
+                            dwStyle         :DWORD; 
+                            X, Y            :Integer; 
+                            nWidth, nHeight :Integer; 
+                            hWndParent      :HWND; 
+                            hMenu           :HMENU; 
+                            hInstance       :HINST; 
+                            lpParam         :Pointer):HWND; stdcall;   
+
+    // CORRECT
+    if ((X = Y) or (Y = X) or (Z = P) or (F = J) then begin
+       S := J;
+    end;
+
 Never wrap a line between a parameter and its type, unless it is a comma separated list, then wrap at least before the last parameter so the type name follows to the next line. The colon for all variable declarations contains no whitespace between it and the variable. There should be a single space following the colon before the type name;
 // CORRECT
 procedure Foo(Param1: Integer; Param2: Integer); // INCORRECT
