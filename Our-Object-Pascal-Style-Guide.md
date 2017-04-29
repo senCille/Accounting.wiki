@@ -47,7 +47,8 @@ Additional elements can be structured in the order you find most appropriate, ex
     
     unit Buttons;
     
-    {$S-,W-,R-} {$C PRELOAD}
+    {$S-,W-,R-} 
+    {$C PRELOAD}
     
     interface
     
