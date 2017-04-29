@@ -624,24 +624,34 @@ Example:
     end;
 
 // CORRECT
-case ScrollCode of
-SB_LINEUP, SB_LINEDOWN: begin
-Incr := FIncrement div FLineDiv; FinalIncr := FIncrement mod FLineDiv; Count := FLineDiv;
-end;
-SB_PAGEUP, SB_PAGEDOWN:
-begin
-Incr := FPageIncrement; FinalIncr := Incr mod FPageDiv; Incr := Incr div FPageDiv; Count := FPageDiv;
-end; else
-Count := 0; Incr := 0; FinalIncr := 0;
-end;
+    case ScrollCode of
+       SB_LINEUP, SB_LINEDOWN :begin
+          Incr := FIncrement div FLineDiv; FinalIncr := FIncrement mod FLineDiv; 
+          Count := FLineDiv;
+       end;
+       SB_PAGEUP, SB_PAGEDOWN :begin
+          Incr := FPageIncrement; FinalIncr := Incr mod FPageDiv; Incr := Incr div FPageDiv; Count := FPageDiv;
+       end; 
+    else
+       Count := 0; 
+       Incr := 0; 
+       FinalIncr := 0;
+    end;
 
 ### 8.2.8 try statement
 Example:
-// Correct try
-try
-EnumThreadWindows(CurrentThreadID, @Disable, 0); Result := TaskWindowList;
-except EnableTaskWindows(TaskWindowList); raise;
-end; finally
-TaskWindowList := SaveWindowList;
-TaskActiveWindow := SaveActiveWindow; end;
+
+    // Correct 
+    try
+       try
+          EnumThreadWindows(CurrentThreadID, @Disable, 0); 
+          Result := TaskWindowList;
+       except 
+          EnableTaskWindows(TaskWindowList); 
+          raise;
+       end; 
+    finally
+       TaskWindowList   := SaveWindowList;
+       TaskActiveWindow := SaveActiveWindow; 
+    end;
 
