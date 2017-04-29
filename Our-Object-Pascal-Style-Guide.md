@@ -206,15 +206,18 @@ Reserved words and directives **should be all lowercase**. This can be a bit con
 ## 3.7 Type Declarations
 All type declarations should begin with the letter T, and should follow the same capitalization specification laid out in the beginning of this section, or in the section on class declarations.
 
-#4 White Space Usage
+# 4 White Space Usage
 
-##4.1 Blank Lines
+## 4.1 Blank Lines
 Blank lines can improve readability by grouping sections of the code that are logically related. A blank line should also be used in the following places:
-After the copyright block comment, package declaration, and import section. Between class declarations.
-Between method declarations.
-4.2 Blank Spaces
+* After the copyright block comment, package declaration, and import section. 
+* Between class declarations.
+* Between method declarations.
+
+## 4.2 Blank Spaces
 Object Pascal is a very clean, easy to read language. In general, you don't need to add a lot of spaces in your code to break up lines. The next few sections give you some guidelines to follow when placing spaces in your code.
-4.2.2 Blanks should not be used:
+
+### 4.2.2 Blanks should not be used:
 Between a method name and its opening parenthesis. Before or after a .(dot) operator.
 Between a unary operator and its operand.
 Between a cast and the expression being cast.
@@ -229,3 +232,258 @@ MyInteger := MyIntegerArray[5];
 function TMyClass.MyFunc( var Value: Integer ) ; MyPointer := @ MyRecord;
 MyClass := TMyClass ( MyPointer ) ;
 MyInteger := MyIntegerArray [ 5 ] ;
+
+Examples of incorrect usage:
+
+function TMyClass.MyFunc( var Value: Integer ) ; MyPointer := @ MyRecord;
+MyClass := TMyClass ( MyPointer ) ;
+MyInteger := MyIntegerArray [ 5 ] ;
+4.3 Indentation
+You should always indent two spaces for all indentation levels. In other words, the first level of indentation is two spaces, the second level four spaces, the third level 6 spaces, etc. Never use tab characters.
+There are few exceptions. The reserved words unit, users, type, interface, implementation, initialization and finalization should always be flush with the margin. The final end statement at the end of a unit should be flush with the margin. In the project file, the word program, and the main begin and end block should all be flush with the margin. The code inside the begin..end block, should be indented at least two spaces.
+4.4 Continuation Lines
+Lines should be limited to 80 columns. Lines longer than 80 columns should be broken into one or more continuation lines, as needed. All the continuation lines should be aligned and indented from the first line of the statement, and indented two characters. Always place begin statements on their own line.
+Examples:
+// CORRECT
+function CreateWindowEx(dwExStyle: DWORD; lpClassName: PChar; lpWindowName: PChar;
+dwStyle: DWORD; X, Y, nWidth, nHeight: Integer; hWndParent: HWND; hMenu: HMENU; hInstance: HINST; lpParam: Pointer): HWND; stdcall;
+// CORRECT
+if ((X = Y) or (Y = X) or (Z = P) or (F = J) then
+begin
+S := J;
+end;
+Never wrap a line between a parameter and its type, unless it is a comma separated list, then wrap at least before the last parameter so the type name follows to the next line. The colon for all variable declarations contains no whitespace between it and the variable. There should be a single space following the colon before the type name;
+// CORRECT
+procedure Foo(Param1: Integer; Param2: Integer); // INCORRECT
+procedure Foo( Param :Integer; Param2:Integer );
+A continuation line should never start with a binary operator.[???] Avoid breaking a line where normally no white space appears, such as between a method name and its opening parenthesis, or between an array name and its opening square bracket. If you must break under these circumstances, then one viable place to begin is after the opening parenthesis that follows a method name. Never place a begin statement on the same line with any other code.
+Examples:
+// INCORRECT
+while (LongExpression1 or LongExpression2) do begin
+// DoSomething
+// DoSomethingElse; end;
+// CORRECT
+while (LongExpression1 or LongExpression2) do begin
+// DoSomething
+// DoSomethingElse; end;
+// CORRECT
+if (LongExpression1) or
+(LongExpression2) or (LongExpression3) then
+5.0 Comments
+The Object Pascal language supports two kinds of comments: block, and single-line comments. Some general guidelines for comment usage include:
+It is helpful to place comments near the top of unit to explain its purpose. It is helpful to place comments before a class declaration.
+It is helpful to place comments before some method declarations.
+Avoid making obvious comments:
+i := i + 1; // Add one to i
+Remember that misleading comments are worse than no comments at all.
+Avoid putting any information into comments that is likely to become out of date. Avoid enclosing comments in boxes drawn with asterisks or other special typography.
+Temporary comments that are expected to be changed or removed later should be marked with the special tag "???:" so that they can easily be found afterwards. Ideally, all temporary comments should have been removed by the time a program is ready to be shipped.
+Example:
+// ???: Change this to call Sort when it is fixed List.MySort;
+5.1 Block Comments
+Object Pascal supports two types of block comments. The most commonly used block comment is a pair of curly braces: { }. The Delphi team prefers to keep comments of this type as spare and simple as possible. For instance, you should avoid using asterisks to create patterns or lines inside your comments. Instead, make use of white space to break your comments up, much as you would in a word processing document. The words in your comments should start on the same line as the first curly brace, as shown in this excerpt from DsgnIntf.pas:
+{ TPropertyEditor
+Edits a property of a component, or list of components, selected into the Object Inspector. The property editor is created based on the type of the
+property being edited as determined by the types registered by...
+etc...
+GetXxxValue
+Gets the value of the first property in the Properties property. Calls the appropriate TProperty GetXxxValue method to retrieve the value.
+SetXxxValue Sets the value of all the properties
+in the Properties property. Calls the appropriate TProperty SetXxxxValue methods to set the value. }
+A block comment is always used for the copyright/ID comment at the beginning of each source file. It is also used to "comment out" several lines of code.
+Block comments used to describe a method should appear before the method declaration. Example:
+// CORRECT
+{ TMyObject.MyMethod
+This routine allows you to execute code. }
+procedure TMyObject.MyMethod; begin
+end;
+// INCORRECT
+procedure TMyObject.MyMethod; {******************************************************
+TMyObject.MyMethod
+This routine allows you to execute code. *******************************************************} begin
+end;
+A second kind of block comment contains two characters, a parenthesis and an asterisk: (* *). This is sometimes called starparen comments. These comments are generally useful only during code development, as their primary benefit is that they allow nesting of comments, as long as the nest level is less than 2. Object Pascal doesn't support nesting comments of the same type within each other, so really there is only one level of comment nesting: curly inside of starparen, and starparen inside of curly. As long as you don't nest them, any other standard Pascal comments between comments of this type will be ignored. As a result, you can use this syntax to comment out a large chunk of code that is full of mixed code and c o mme n t s :
+(* procedure TForm1.Button1Click(Sender: TObject); begin
+DoThis; // Start the process
+DoThat; // Continue iteration
+{ We need a way to report errors here, perhaps using
+a try finally block ??? } CallMoreCode; // Finalize the process
+end; *)
+In this example, the entire Button1Click method is commented out, including any of the subcomments found between the procedure's begin..end pair.
+5.2 Single-Line Comments
+A single-line comment consists of the characters // followed by text. Include a single space between the // and the comment itself. Place single line comments at the same indentation level as the code that follows it. You can group single-line comments to form a larger
+c o mme n t .
+A single-line comment or comment group should always be preceded by a blank line, unless it is the first line in a block. If the comment applies to a group of several statements, then the comment or comment group should also be followed by a blank line. If it applies only to the next statement (which may be a compound statement), then do not follow it with a blank line.
+Example:
+// Open the database Table1.Open;
+Single-line comments can also follow the code they reference. These comments, sometimes referred to as trailing comments, appear on the same line as the code they describe. They should have at least one space-character separating them from the code they reference. If more than one trailing comment appears in a block of code, they should all be aligned to the same column.
+Example:
+if (not IsVisible) then
+Exit; // nothing to do
+Inc(StrLength); // reserve space for null terminator
+Avoid commenting every line of executable code with a trailing comment. It is usually best to limit the comments inside the begin..end pair of a method or function to a bare minimum. Longer comments can appear in a block comment before the method or function declaration.
+Classes
+6.1 Class Body Organization
+The body of a class declaration should be organized in the following order:
+Field declarations Method declarations Property declarations
+The fields, properties and methods in your class should be arranged alphabetically by name.
+6.1.1 Access levels
+Except for code inserted by the IDE, the scoping directives for a class should be declared in the following order:
+
+Private declarations Protected declarations Public declarations Published declarations
+There are four access levels for class members in Object Pascal: published, public, protected, and private -- in order of decreasing accessibility. By default, the access level is published. In general, a member should be given the lowest access level which is appropriate for the member. For example, a member which is only accessed by classes in the same unit should be set to private access. Also, declaring a lower access level will often give the compiler increased opportunities for optimization. On the other hand, use of private makes it difficult to extend the class by sub-classing. If there is reason to believe the class might be sub-classed in the future, then members that might be needed by sub-classes should be declared protected instead of private, and the properties used to access private data should be given protected status.
+You should never allow public access to data. Data should always be declared in the private section, and any public access should be via getter and setter methods, or properties.
+6.1.8 Constructor declarations
+Methods should be arranged alphabetically. It is correct either to place your constructors and destructors at the head of this list in the public section, or to arrange them in alphabetical order within the public section.
+If there is more than one constructor, and if you choose to give them all the same name, then sort them lexically by formal parameter list, with constructors having more parameters always coming after those with fewer parameters. This implies that a constructor with no arguments (if it exists) is always the first one. For greatest compatibility with C++Builder, try to make the parameter lists of your constructors unique. C++ cannot call constructors by name, so the only way to distinguish between multiple constructors is by parameter list.
+6.2 Method Declarations
+If possible, a method declaration should appear on one line. Examples:
+// Broken line is aligned two spaces in from left. procedure ImageUpdate(Image img, infoflags: Integer,
+x: Integer, y: Integer, w: Integer, h: Integer)
+Interfaces
+Interfaces are declared in a manner that runs parallel to the declaration for classes:
+InterfaceName = interface([Inherited Interface]) InterfaceBody
+end;
+An interface declaration should be indented two spaces. The body of the interface is indented by the standard indentation of four spaces. The closing end statement should also be indented two characters. There should be a semi-colon following the closing end statement.
+There are no fields in an interface declaration. Properties, however, are allowed.
+All interface methods are inherently public and abstract; do not explicitly include these keywords in the declaration of an interface method.
+Except as otherwise noted, interface declarations follow the same style guidelines as classes.
+7.1 Interface Body Organization
+The body of an interface declaration should be organized in the following order:
+
+Interface method declarations Interface property declarations
+The declaration styles of interface properties and methods are identical to the styles for class properties and methods.
+8.0 Statements
+Statements are one or more lines of code followed by a semicolon. Simple statements have one semicolon, while compound statements have more than one semicolon and therefore consist of multiple simple statements.
+Here is a simple statement:
+A := B;
+Here is a compound, or structured, statement:
+begin
+B := C;
+A := B; end;
+8.0.1 Simple Statements
+A simple statement contains a single semicolon. If you need to wrap the statement, indent the second line two spaces in from the previous line:
+MyValue :=
+MyValue + (SomeVeryLongStatement / OtherLongStatement);
+8.0.1 Compound Statements
+Compound Statements always end with a semicolon, unless they immediately precede an end statement, in which case the semicolon is optional.
+begin
+MyStatement;
+MyNextStatement;
+MyLastStatement // semicolon optional
+end;
+8.1.1 Assignment and expression statements
+Each line should contain at most one statement. For example:
+a := b + c; Inc(Count); // INCORRECT a := b + c; // CORRECT Inc(Count); // CORRECT
+8.1.2 Local variable declarations
+Local variables should have Camel Caps, that is, they should start with a capital letter, and have capital letters for the beginning of each embedded word. Do not preface variable names with an F, as that convention is reserved for Fields in a class declaration:
+var
+MyData: Integer; MyString: string;
+You may declare multiple identifiers of the same type on a single line:
+      var
+ArraySize, ArrayCount: Integer;
+This practice is discouraged in class declarations. There you should place each field on a separate line, along with its type.
+8.1.3 Array declarations
+There should always be a space before the opening bracket "[" and after the closing bracket.
+type
+TMyArray = array [0..100] of Char;
+8.2.3 if statement
+If statements should always appear on at least two lines. Example:
+// INCORRECT
+if A < B then DoSomething;
+// CORRECT
+if A < B then
+DoSomething;
+In compound if statements, put each element separating statements on a new line: Example:
+// INCORRECT
+if A < B then begin
+DoSomething;
+DoSomethingElse; end else begin
+DoThis;
+DoThat; end;
+// CORRECT
+if A < B then begin
+DoSomething;
+DoSomethingElse; end
+else begin
+DoThis;
+DoThat; end;
+Here are a few more variations that are considered valid:
+// CORRECT
+if Condition then begin
+DoThis; end else begin
+DoThat; end;
+
+// CORRECT
+if Condition then begin
+DoThis; end
+else DoSomething;
+// CORRECT
+if Condition then begin
+DoThis; end else
+DoSomething;
+One that has fallen out of favor but deserves honorable mention:
+if Condition then DoThis
+else DoThat;
+8.2.4 for statement
+Example:
+// INCORRECT
+for i := 0 to 10 do begin
+DoSomething;
+DoSomethingElse; end;
+// CORRECT
+for i := 0 to 10 do begin
+DoSomething;
+DoSomethingElse; end;
+8.2.5 while statement
+Example:
+// INCORRECT whilex<j dobegin
+DoSomething;
+DoSomethingElse; end;
+// CORRECT while x < j do begin
+  DoSomething;
+
+DoSomethingElse; end;
+8.2.6 repeat until statement
+Example:
+// CORRECT repeat
+x := j;
+j := UpdateValue; until j > 25;
+8.2.7 case statement
+Example:
+// CORRECT
+case Control.Align of
+alLeft, alNone: NewRange := Max(NewRange, Position);
+  alRight: end;
+// CORRECT case x of
+csStart: begin
+j := end;
+csBegin:
+Inc(AlignMargin, Control.Width);
+UpdateValue;
+x := j;
+csTimeOut: begin
+j := x;
+x := UpdateValue; end;
+end;
+// CORRECT
+case ScrollCode of
+SB_LINEUP, SB_LINEDOWN: begin
+Incr := FIncrement div FLineDiv; FinalIncr := FIncrement mod FLineDiv; Count := FLineDiv;
+end;
+SB_PAGEUP, SB_PAGEDOWN:
+begin
+Incr := FPageIncrement; FinalIncr := Incr mod FPageDiv; Incr := Incr div FPageDiv; Count := FPageDiv;
+end; else
+Count := 0; Incr := 0; FinalIncr := 0;
+end;
+8.2.8 try statement
+Example:
+// Correct try
+try
+EnumThreadWindows(CurrentThreadID, @Disable, 0); Result := TaskWindowList;
+except EnableTaskWindows(TaskWindowList); raise;
+end; finally
+TaskWindowList := SaveWindowList;
+TaskActiveWindow := SaveActiveWindow; end;
+
