@@ -108,13 +108,13 @@ Scoping directives should be two spaces in from the margin, with the same identa
 
 Data should always be declared only in the private section, and its identifier should be prefaced by an F. All type declarations should be four spaces in from the margin, this is, 2 more than the class itself:
 
-   TMyClass = class(TObject) private
-     FMyData: Integer;
-     function GetData: Integer; procedure SetData(Value: Integer);
-   public 
-   published
-     property MyData: Integer read GetData write SetData; 
-   end;
+    TMyClass = class(TObject) private
+      FMyData: Integer;
+      function GetData: Integer; procedure SetData(Value: Integer);
+    public 
+    published
+      property MyData: Integer read GetData write SetData; 
+    end;
 
 Interfaces follow the same rules as class declarations, except you should omit any scoping directives or private data, and should use the word interface rather than class.
 
