@@ -368,27 +368,36 @@ Block comments used to describe a method should appear before the method declara
 
 A second kind of block comment contains two characters, a parenthesis and an asterisk: (* *). This is sometimes called starparen comments (we say spartan comments). **These comments are generally useful only during code development**, as their primary benefit is that they allow nesting of comments. Object Pascal doesn't support nesting comments of the same type within each other, so really there is only one level of comment nesting: curly inside of starparen, and starparen inside of curly. As long as you don't nest them, any other standard Pascal comments between comments of this type will be ignored. As a result, you can use this syntax to comment out a large chunk of code that is full of mixed code and c o mme n t s :
 
-(* procedure TForm1.Button1Click(Sender: TObject); begin
-DoThis; // Start the process
-DoThat; // Continue iteration
-{ We need a way to report errors here, perhaps using
-a try finally block ??? } CallMoreCode; // Finalize the process
-end; *)
+    (* procedure TForm1.Button1Click(Sender: TObject); 
+    begin
+       DoThis; // Start the process
+       DoThat; // Continue iteration
+       { We need a way to report errors here, perhaps using
+         a try finally block ??? } 
+       CallMoreCode; // Finalize the process
+     end; *)
+
 In this example, the entire Button1Click method is commented out, including any of the subcomments found between the procedure's begin..end pair.
-5.2 Single-Line Comments
-A single-line comment consists of the characters // followed by text. Include a single space between the // and the comment itself. Place single line comments at the same indentation level as the code that follows it. You can group single-line comments to form a larger
-c o mme n t .
+
+## 5.2 Single-Line Comments
+A single-line comment consists of the characters // followed by text. Include a single space between the // and the comment itself. Place single line comments at the same indentation level as the code that follows it. You can group single-line comments to form a larger comment.
+
 A single-line comment or comment group should always be preceded by a blank line, unless it is the first line in a block. If the comment applies to a group of several statements, then the comment or comment group should also be followed by a blank line. If it applies only to the next statement (which may be a compound statement), then do not follow it with a blank line.
 Example:
-// Open the database Table1.Open;
+    // Open the database 
+    Table1.Open;
+
 Single-line comments can also follow the code they reference. These comments, sometimes referred to as trailing comments, appear on the same line as the code they describe. They should have at least one space-character separating them from the code they reference. If more than one trailing comment appears in a block of code, they should all be aligned to the same column.
 Example:
-if (not IsVisible) then
-Exit; // nothing to do
-Inc(StrLength); // reserve space for null terminator
+    if (not IsVisible) then
+       Exit; // nothing to do
+
+    Inc(StrLength); // reserve space for null terminator
+
 Avoid commenting every line of executable code with a trailing comment. It is usually best to limit the comments inside the begin..end pair of a method or function to a bare minimum. Longer comments can appear in a block comment before the method or function declaration.
-Classes
-6.1 Class Body Organization
+
+# 6 Classes
+## 6.1 Class Body Organization
 The body of a class declaration should be organized in the following order:
 Field declarations Method declarations Property declarations
 The fields, properties and methods in your class should be arranged alphabetically by name.
